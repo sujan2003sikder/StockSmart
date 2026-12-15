@@ -11,18 +11,7 @@ import Dashboard from './pages/Dashboard';
 import Products from './pages/Products';
 import ProductForm from './pages/ProductForm';
 import Movements from './pages/Movements';
-
-function ComingSoon() {
-    return (
-        <div className="content-card text-center py-5">
-            <i className="bi bi-tools fs-1"></i>
-
-            <h3 className="mt-3">Under Development</h3>
-
-            <p>This module will be available shortly.</p>
-        </div>
-    );
-}
+import Sales from './pages/Sales';
 
 export default function App() {
     return (
@@ -30,16 +19,29 @@ export default function App() {
 
             {/* Public Routes */}
 
-            <Route path="/login" element={<Login />} />
+            <Route
+                path="/login"
+                element={<Login />}
+            />
 
-            <Route path="/register" element={<Register />} />
+            <Route
+                path="/register"
+                element={<Register />}
+            />
 
             {/* Protected Routes */}
 
             <Route element={<ProtectedRoute />}>
                 <Route element={<Layout />}>
 
-                    <Route index element={<Dashboard />} />
+                    {/* Dashboard */}
+
+                    <Route
+                        index
+                        element={<Dashboard />}
+                    />
+
+                    {/* Product Management */}
 
                     <Route
                         path="/products"
@@ -56,18 +58,24 @@ export default function App() {
                         element={<ProductForm key="edit" />}
                     />
 
+                    {/* Stock Movements */}
+
                     <Route
                         path="/products/:id/movements"
                         element={<Movements />}
                     />
 
+                    {/* Sales Report */}
+
                     <Route
                         path="/sales"
-                        element={<ComingSoon />}
+                        element={<Sales />}
                     />
 
                 </Route>
             </Route>
+
+            {/* Fallback Route */}
 
             <Route
                 path="*"

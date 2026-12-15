@@ -327,3 +327,31 @@ textarea.form-control {
         font-size: 13px;
     }
 }
+/* Sales report */
+
+.sales-table tfoot td {
+    background: #14243b;
+    color: white;
+    font-weight: 600;
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+.stat-card h3 {
+    overflow-wrap: anywhere;
+}
+
+.form-check-input:checked {
+    background-color: var(--brand);
+    border-color: var(--brand);
+}
+
+@media (max-width: 576px) {
+    .sales-table {
+        font-size: 13px;
+    }
+
+    .stat-card h3 {
+        font-size: 24px;
+    }
+}
