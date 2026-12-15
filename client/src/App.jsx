@@ -1,10 +1,9 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 
-// Components
 import ProtectedRoute from './components/ProtectedRoute';
 import Layout from './components/Layout';
 
-// Pages
+import Landing from './pages/Landing';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
@@ -18,30 +17,18 @@ export default function App() {
         <Routes>
 
             {/* Public Routes */}
-
-            <Route
-                path="/login"
-                element={<Login />}
-            />
-
-            <Route
-                path="/register"
-                element={<Register />}
-            />
+            <Route path="/" element={<Landing />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
 
             {/* Protected Routes */}
-
             <Route element={<ProtectedRoute />}>
                 <Route element={<Layout />}>
 
-                    {/* Dashboard */}
-
                     <Route
-                        index
+                        path="/dashboard"
                         element={<Dashboard />}
                     />
-
-                    {/* Product Management */}
 
                     <Route
                         path="/products"
@@ -58,14 +45,10 @@ export default function App() {
                         element={<ProductForm key="edit" />}
                     />
 
-                    {/* Stock Movements */}
-
                     <Route
                         path="/products/:id/movements"
                         element={<Movements />}
                     />
-
-                    {/* Sales Report */}
 
                     <Route
                         path="/sales"
@@ -74,8 +57,6 @@ export default function App() {
 
                 </Route>
             </Route>
-
-            {/* Fallback Route */}
 
             <Route
                 path="*"
