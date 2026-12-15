@@ -10,6 +10,8 @@ const errorHandler = require('./middleware/errorHandler');
 const AppError = require('./utils/AppError');
 
 const app = express();
+const dashboardRoutes = require('./routes/dashboardRoutes');
+const salesRoutes = require('./routes/salesRoutes');
 
 app.use(cors());
 app.use(express.json());
@@ -25,6 +27,8 @@ app.get('/api/health', (req, res) => {
 // API routes
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
+app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/sales', salesRoutes);
 
 // Unknown routes
 app.use((req, res, next) => {
