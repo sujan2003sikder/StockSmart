@@ -230,3 +230,100 @@ a {
         width: 100%;
     }
 }
+/* Product management */
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.form-card {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.sku-generator {
+    background: #f0fdfa;
+    border: 1px dashed #5eead4;
+    padding: 18px;
+    border-radius: 12px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 15px;
+    color: #64748b;
+}
+
+.empty-state > i {
+    display: block;
+    font-size: 48px;
+    color: #94a3b8;
+    margin-bottom: 15px;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.table td {
+    white-space: nowrap;
+}
+
+.table code {
+    color: #0f766e;
+    background: #f0fdfa;
+    padding: 5px 8px;
+    border-radius: 5px;
+}
+
+@media (max-width: 576px) {
+    .page-heading > .btn {
+        width: 100%;
+    }
+
+    .page-heading h2 {
+        font-size: 24px;
+    }
+
+    .sku-generator {
+        padding: 12px;
+    }
+}
+/* Stock movements */
+
+.movement-tab {
+    padding: 14px 12px;
+    font-weight: 600;
+}
+
+.movement-filter {
+    width: auto;
+    min-width: 180px;
+}
+
+textarea.form-control {
+    resize: vertical;
+}
+
+.stat-card h4 {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 576px) {
+    .movement-filter {
+        width: 100%;
+    }
+
+    .stat-card h4 {
+        font-size: 18px;
+    }
+
+    .stat-card p {
+        font-size: 13px;
+    }
+}
